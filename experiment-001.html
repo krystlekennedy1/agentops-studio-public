@@ -1,0 +1,408 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AgentOps Studio | Experiment 001</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="public.css"></head><body><header class="public-header"><a class="brand" href="index.html"><span class="mark">A<small>↗</small></span>AgentOps <span class="muted">Studio</span></a><nav aria-label="Main navigation"><a href="index.html">Overview</a><a href="architect.html">AI designs</a><a href="research.html">Research lab</a><a href="advisor.html">Executive studio</a></nav><span class="version">Public research demo 0.5</span></header><main><article class="article-body"><a class="source-return" href="index.html">← Return to overview</a><h1 id="agentops-studio--experiment-001">AgentOps Studio | Experiment
+001</h1>
+<h2
+id="does-ai-enabled-organizational-redesign-outperform-ai-assistance">Does
+AI-enabled organizational redesign outperform AI assistance?</h2>
+<p><strong>Krystle Kennedy · December 25, 2026 · Research prototype
+v0.2.2</strong></p>
+<blockquote>
+<p>Design work around outcomes, not org charts. Test operating models
+before recommending organizational change.</p>
+</blockquote>
+<h3 id="executive-summary">Executive summary</h3>
+<p>AgentOps Studio is a decision-support research prototype that uses an
+LLM to propose human–AI operating models and a separate, reproducible
+simulator to compare their operational trade-offs. This first live
+experiment suggests a customer acquisition pod is a promising candidate
+for further study, but not yet a case for restructuring: its apparent
+advantage largely disappears when task-level assumptions are matched.
+During modeled AI disruption, the traditional workflow is faster.</p>
+<p><strong>These are simulated outcomes on fictional data, not measured
+performance, realized savings, staffing recommendations or a
+forecast.</strong></p>
+<h3 id="the-business-problem">The business problem</h3>
+<p>Adding AI to existing workflows can speed up individual tasks without
+addressing duplicated context, department queues, fragmented ownership,
+or unclear decision rights. The experiment asks whether changing the
+structure of work itself delivers additional value beyond AI assistance,
+while preserving human accountability.</p>
+<p>The fictional organization is a 100-person B2B software business.
+Only a bounded five-stage customer lifecycle is modeled: qualify → scope
+→ review terms → onboard → resolve issue. The model does not represent
+all 100 employees or the enterprise's financial performance.</p>
+<h3 id="how-the-prototype-works">How the prototype works</h3>
+<ol type="1">
+<li>Enter a synthetic company profile, strategic objective, bottlenecks,
+available AI capabilities and governance constraints.</li>
+<li>Request two alternatives through the server-side OpenAI API. The
+model selects from prevalidated staffing layouts, proposes task-level
+effort and rework estimates, and describes decision rights, AI support,
+escalation conditions and pilot hypotheses.</li>
+<li>Validate proposals in deterministic code: same five stages, eight
+distinct concurrent human worker slots per design, and an independent
+Finance approval gate with fixed assumptions. Reject invalid
+output.</li>
+<li>Review and optionally edit assumptions before simulation. The
+original experiment used the accepted estimates unchanged.</li>
+<li>Run seeded scenarios in a separate JavaScript discrete-event model;
+compare measures and export results as JSON.</li>
+</ol>
+<p>The model used for this export was
+<code>gpt-5.4-mini-2026-03-17</code>; the export identifies its source
+as <code>live-api</code> and generation method as
+<code>constrained-layout-selection-v0.2.2</code>. The API generated
+design proposals, not executed business actions. AI task execution in
+the simulation is hypothetical.</p>
+<p>An early unconstrained proposal violated staffing requirements. The
+revised architecture separates structural constraints from model
+discretion by offering prevalidated layouts and enforcing governance in
+code. This is a reliability improvement, not evidence that all future
+model outputs will pass validation.</p>
+<h3 id="the-three-designs">The three designs</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Dimension</th>
+<th>Traditional baseline</th>
+<th>Balanced functional teams</th>
+<th>Customer acquisition pod</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ownership</td>
+<td>Existing functional departments</td>
+<td>Existing functional departments with AI support</td>
+<td>Shared qualify/scope pod; separate Finance, Customer Success and
+Support</td>
+</tr>
+<tr class="even">
+<td>Concurrent human slots</td>
+<td>8</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>Owner handoffs per case</td>
+<td>4</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>Finance approval</td>
+<td>Independent human</td>
+<td>Independent human</td>
+<td>Independent human</td>
+</tr>
+<tr class="odd">
+<td>AI role</td>
+<td>None</td>
+<td>Research, drafting, summarization and triage</td>
+<td>Same categories, with shared intake ownership</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Task assumptions (human minutes / AI minutes / rework
+probability):</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th style="text-align: right;">Traditional</th>
+<th style="text-align: right;">Balanced functions</th>
+<th style="text-align: right;">Acquisition pod</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Qualify</td>
+<td style="text-align: right;">35 / 0 / 9%</td>
+<td style="text-align: right;">20 / 10 / 15%</td>
+<td style="text-align: right;">15 / 10 / 10%</td>
+</tr>
+<tr class="even">
+<td>Scope</td>
+<td style="text-align: right;">50 / 0 / 10%</td>
+<td style="text-align: right;">15 / 10 / 10%</td>
+<td style="text-align: right;">15 / 10 / 10%</td>
+</tr>
+<tr class="odd">
+<td>Review terms</td>
+<td style="text-align: right;">40 / 0 / 8%</td>
+<td style="text-align: right;">40 / 0 / 8%</td>
+<td style="text-align: right;">40 / 0 / 8%</td>
+</tr>
+<tr class="even">
+<td>Onboard</td>
+<td style="text-align: right;">70 / 0 / 12%</td>
+<td style="text-align: right;">25 / 15 / 12%</td>
+<td style="text-align: right;">20 / 10 / 10%</td>
+</tr>
+<tr class="odd">
+<td>Resolve issue</td>
+<td style="text-align: right;">45 / 0 / 10%</td>
+<td style="text-align: right;">30 / 15 / 18%</td>
+<td style="text-align: right;">25 / 10 / 15%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="experimental-protocol">Experimental protocol</h3>
+<ul>
+<li>Four scenarios: normal demand (24 cases/run), surge (45), AI
+disruption (24), and high complexity (30).</li>
+<li>Ten repeated runs per scenario per design; common seeds 42–51 (120
+runs, 3,690 modeled case completions).</li>
+<li>Labor: $65 per modeled human hour; AI usage: $0.20 per modeled AI
+minute, not an API billing quote.</li>
+<li>SLA threshold: 480 elapsed minutes. AI rework multiplier: 1.0.</li>
+<li>Identical seeded case characteristics across designs, including
+complexity, exception flags and stage-level random draws.</li>
+<li>Outage scenario adds 60 minutes of delay and 20 minutes of fallback
+human effort per AI-assisted stage.</li>
+<li>Costs reflect modeled consumed labor and AI usage, not fixed
+staffing costs, implementation, licensing, governance overhead or
+revenue.</li>
+</ul>
+<h3 id="results">Results</h3>
+<p>Means across ten runs per cell. Cost and human effort are per run;
+case volumes differ across scenarios.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th>Design</th>
+<th style="text-align: right;">Cycle (min)</th>
+<th style="text-align: right;">Human effort (h)</th>
+<th style="text-align: right;">Direct modeled cost</th>
+<th style="text-align: right;">SLA met</th>
+<th style="text-align: right;">Cases with rework</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Normal</td>
+<td>Traditional</td>
+<td style="text-align: right;">727.9</td>
+<td style="text-align: right;">112.6</td>
+<td style="text-align: right;">$7,316.83</td>
+<td style="text-align: right;">23.8%</td>
+<td style="text-align: right;">42.1%</td>
+</tr>
+<tr class="even">
+<td>Normal</td>
+<td>Balanced functions</td>
+<td style="text-align: right;">542.0</td>
+<td style="text-align: right;">62.3</td>
+<td style="text-align: right;">$4,312.42</td>
+<td style="text-align: right;">41.3%</td>
+<td style="text-align: right;">54.6%</td>
+</tr>
+<tr class="odd">
+<td>Normal</td>
+<td>Acquisition pod</td>
+<td style="text-align: right;">511.5</td>
+<td style="text-align: right;">54.9</td>
+<td style="text-align: right;">$3,778.87</td>
+<td style="text-align: right;">45.4%</td>
+<td style="text-align: right;">48.8%</td>
+</tr>
+<tr class="even">
+<td>Surge</td>
+<td>Traditional</td>
+<td style="text-align: right;">1,403.5</td>
+<td style="text-align: right;">213.2</td>
+<td style="text-align: right;">$13,859.30</td>
+<td style="text-align: right;">9.1%</td>
+<td style="text-align: right;">43.3%</td>
+</tr>
+<tr class="odd">
+<td>Surge</td>
+<td>Balanced functions</td>
+<td style="text-align: right;">1,155.0</td>
+<td style="text-align: right;">118.3</td>
+<td style="text-align: right;">$8,191.54</td>
+<td style="text-align: right;">16.4%</td>
+<td style="text-align: right;">53.3%</td>
+</tr>
+<tr class="even">
+<td>Surge</td>
+<td>Acquisition pod</td>
+<td style="text-align: right;">1,124.9</td>
+<td style="text-align: right;">104.4</td>
+<td style="text-align: right;">$7,185.51</td>
+<td style="text-align: right;">17.3%</td>
+<td style="text-align: right;">48.2%</td>
+</tr>
+<tr class="odd">
+<td>Disruption</td>
+<td>Traditional</td>
+<td style="text-align: right;">727.9</td>
+<td style="text-align: right;">112.6</td>
+<td style="text-align: right;">$7,316.83</td>
+<td style="text-align: right;">23.8%</td>
+<td style="text-align: right;">42.1%</td>
+</tr>
+<tr class="even">
+<td>Disruption</td>
+<td>Balanced functions</td>
+<td style="text-align: right;">862.4</td>
+<td style="text-align: right;">94.3</td>
+<td style="text-align: right;">$6,392.42</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">54.6%</td>
+</tr>
+<tr class="odd">
+<td>Disruption</td>
+<td>Acquisition pod</td>
+<td style="text-align: right;">832.2</td>
+<td style="text-align: right;">86.9</td>
+<td style="text-align: right;">$5,858.87</td>
+<td style="text-align: right;">2.5%</td>
+<td style="text-align: right;">48.8%</td>
+</tr>
+<tr class="even">
+<td>Complex</td>
+<td>Traditional</td>
+<td style="text-align: right;">964.4</td>
+<td style="text-align: right;">147.3</td>
+<td style="text-align: right;">$9,571.25</td>
+<td style="text-align: right;">15.0%</td>
+<td style="text-align: right;">51.3%</td>
+</tr>
+<tr class="odd">
+<td>Complex</td>
+<td>Balanced functions</td>
+<td style="text-align: right;">845.8</td>
+<td style="text-align: right;">83.1</td>
+<td style="text-align: right;">$5,734.85</td>
+<td style="text-align: right;">23.3%</td>
+<td style="text-align: right;">61.3%</td>
+</tr>
+<tr class="even">
+<td>Complex</td>
+<td>Acquisition pod</td>
+<td style="text-align: right;">814.3</td>
+<td style="text-align: right;">73.6</td>
+<td style="text-align: right;">$5,050.86</td>
+<td style="text-align: right;">26.3%</td>
+<td style="text-align: right;">55.7%</td>
+</tr>
+</tbody>
+</table>
+<p>All runs preserve the modeled capacity and one Finance approval step
+per case. Normal-demand cycle-time ranges across seeds: traditional
+661.5–790.0 min; balanced functions 499.7–600.5 min; acquisition pod
+470.6–568.0 min. These are observed simulation ranges, not confidence
+intervals.</p>
+<h3 id="interpretation">Interpretation</h3>
+<ul>
+<li>Under normal demand, the acquisition pod is 29.7% faster than
+traditional, with 48.4% less modeled direct cost, 51.3% less human
+effort and 25% fewer owner handoffs.</li>
+<li>During disruption, the pod is 14.3% slower than traditional, despite
+lower modeled direct cost. Its SLA attainment falls to 2.5%, compared
+with 23.8% for traditional. Both AI-supported designs have more modeled
+rework than traditional in every scenario.</li>
+<li>Even the best normal-demand design meets the 480-minute SLA in fewer
+than half of cases. The model does not justify an immediate
+rollout.</li>
+</ul>
+<h3 id="follow-up-isolate-organizational-structure">Follow-up: isolate
+organizational structure</h3>
+<p>An additional analysis independently reproduced the exported results
+exactly, then copied the balanced functional design's human minutes, AI
+minutes and rework probabilities into the acquisition pod. The pod
+retained its shared intake queue, three intake slots, distinct ownership
+and identical Finance gate. All other simulation settings and seeds
+stayed fixed.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th style="text-align: right;">Balanced functions (min)</th>
+<th style="text-align: right;">Matched-assumption pod (min)</th>
+<th style="text-align: right;">Pod difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Normal</td>
+<td style="text-align: right;">542.0</td>
+<td style="text-align: right;">540.3</td>
+<td style="text-align: right;">−1.7 min</td>
+</tr>
+<tr class="even">
+<td>Surge</td>
+<td style="text-align: right;">1,155.0</td>
+<td style="text-align: right;">1,158.1</td>
+<td style="text-align: right;">+3.1 min</td>
+</tr>
+<tr class="odd">
+<td>Disruption</td>
+<td style="text-align: right;">862.4</td>
+<td style="text-align: right;">861.8</td>
+<td style="text-align: right;">−0.6 min</td>
+</tr>
+<tr class="even">
+<td>Complex</td>
+<td style="text-align: right;">845.8</td>
+<td style="text-align: right;">843.9</td>
+<td style="text-align: right;">−1.9 min</td>
+</tr>
+</tbody>
+</table>
+<p>Under this counterfactual, modeled direct cost and rework are
+identical for the two designs in all four scenarios. The normal-demand
+cycle advantage falls from about 30.5 minutes to 1.7 minutes, and the
+pod is slightly slower during surge. These results show that the
+initially stronger pod performance is sensitive to the hypothesized task
+estimates rather than establishing a causal benefit of pooling
+ownership.</p>
+<p>This secondary analysis was performed after the original user-run
+experiment. It is not part of the original exported results.</p>
+<h3 id="governance-and-limitations">Governance and limitations</h3>
+<p>The application enforces structural constraints before accepting a
+design; human owners retain commercial decisions, exception handling and
+customer communications. The prototype does not execute external agent
+actions, use real client data, or validate accuracy of AI-generated
+business artifacts. Proposed escalation rules are descriptive, not a
+production enforcement mechanism for live work. Finance steps in the
+simulator are modeled approvals, not actual human approvals.</p>
+<p>The numerical assumptions are elicited hypotheses, not empirical
+benchmarks. The simulator uses simplified queues and arrivals, a fixed
+task sequence, synthetic complexity and rework, no explicit handoff-time
+penalty, and unlimited modeled AI concurrency. Real-world dependency,
+staffing schedules, correlated failures, privacy, total cost and
+customer outcomes need separate validation. Equal modeled capacity does
+not establish causal equivalence. No inference should be made about
+headcount reduction.</p>
+<h3 id="next-research-agenda">Next research agenda</h3>
+<ol type="1">
+<li>Add a matched-assumptions experiment mode so leaders can separate AI
+productivity hypotheses from organizational structure effects.</li>
+<li>Introduce explicit handoff and context-reconstruction delay, and
+compare pooling against specialization at different demand levels.</li>
+<li>Stress-test fallback pathways and quality guardrails with different
+AI reliability and adoption assumptions.</li>
+<li>Design a controlled, human-approved pilot with synthetic rehearsal
+followed by a measured, consented business trial. The model proposed six
+weeks; define a baseline, matched workload, success criteria and stop
+conditions before launch.</li>
+<li>Publish a recruiter-facing offline demo, reproducibility
+instructions, validation tests, and a clear distinction between live
+generation and saved synthetic examples.</li>
+</ol>
+<h3 id="portfolio-relevance">Portfolio relevance</h3>
+<p>AgentOps Studio connects GTM operations experience with AI solution
+design, constraint-based LLM integration, human oversight, quantitative
+evaluation, resilience testing and evidence-based change management. Its
+goal is not to predict the ideal organization, but to help leaders
+determine which transformations are worth testing and under what
+conditions.</p>
+<p><strong>Evidence:</strong> AgentOps Studio experiment export,
+<code>agentops-architect-experiment.json</code> (December 25, 2026;
+export schema 0.2, generation method v0.2.2). Original results were
+replayed using the local simulator; matched-assumption results are a
+separate analytical rerun. The export contains fictional business data
+and no actual pilot results.</p>
+</article><footer class="public-footer"><span>AgentOps Studio · Synthetic research</span><a href="index.html">Overview</a></footer></main></body></html>
